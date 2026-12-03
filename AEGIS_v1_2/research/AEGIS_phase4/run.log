@@ -1,0 +1,28 @@
+     split             model       MAE       RMSE
+      test          Boosting 70.624601  97.187201
+      test               ETS 72.268003  91.688146
+      test Negative binomial 71.701253  91.962184
+      test           Poisson 71.805505  91.742235
+      test            SARIMA 81.575496 103.765480
+      test    Seasonal naive 95.952381 118.625862
+validation          Boosting 66.931434  82.014130
+validation               ETS 62.560241  77.572525
+validation Negative binomial 61.686743  77.999096
+validation           Poisson 62.479404  78.765248
+validation            SARIMA 65.412218  82.574825
+validation    Seasonal naive 86.904762 107.518105
+champion Negative binomial interval radius 136.19553602726359 coverage 0.8809523809523809 replay rate 0.09663194444444445
+ shifts  daily_capacity  prob_any_day_end_backlog  mean_final_backlog  p95_peak_backlog
+      4             180                    1.0000           5091.5945           5898.15
+      5             225                    1.0000           3209.7650           4025.20
+      6             270                    1.0000           1366.5350           2218.25
+      7             315                    1.0000            147.7030            727.05
+      8             360                    1.0000              9.1770            308.10
+      9             405                    0.9975              0.3895            181.00
+     10             450                    0.8855              0.0000             83.05
+     11             495                    0.4620              0.0000             28.00
+     12             540                    0.0000              0.0000              0.00
+     13             585                    0.0000              0.0000              0.00
+     14             630                    0.0000              0.0000              0.00
+     15             675                    0.0000              0.0000              0.00
+     16             720                    0.0000              0.0000              0.00

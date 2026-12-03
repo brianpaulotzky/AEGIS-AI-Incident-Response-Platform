@@ -1,0 +1,10 @@
+test_anomaly (test_engine.Tests.test_anomaly) ... ok
+test_assignment (test_engine.Tests.test_assignment) ... ok
+test_lifecycle (test_engine.Tests.test_lifecycle) ... ok
+test_low (test_engine.Tests.test_low) ... ok
+test_override (test_engine.Tests.test_override) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.004s
+
+OK

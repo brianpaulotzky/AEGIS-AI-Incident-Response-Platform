@@ -1,0 +1,13 @@
+/opt/pyvenv/lib/python3.13/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (35) reached and the optimization hasn't converged yet.
+  warnings.warn(
+              model  validation_ap  test_ap  roc_auc  precision   recall      fpr  alerts  critical_recall  threshold
+engineered_logistic       0.456444 0.465840 0.790571   0.398111 0.545640 0.141936    4024         1.000000   0.187394
+             hybrid       0.456444 0.465674 0.790571   0.398111 0.545640 0.141936    4024         1.000000   0.795100
+           logistic       0.455084 0.465612 0.789693   0.416690 0.513624 0.123711    3619         1.000000   0.199563
+  neural_classifier       0.451629 0.463238 0.789186   0.400622 0.526567 0.135549    3859         0.987013   0.208765
+           lightgbm       0.443962 0.458386 0.787055   0.388148 0.535422 0.145218    4050         0.987013   0.184968
+           catboost       0.437485 0.454680 0.785689   0.409168 0.495572 0.123125    3556         0.974026   0.201173
+   isolation_forest       0.312819 0.319107 0.675322   0.298206 0.407698 0.165084    4014         0.961039   0.485971
+      one_class_svm       0.280548 0.288778 0.597694   0.293794 0.327316 0.135373    3271         0.935065 -25.117614
+        autoencoder       0.241947 0.243172 0.618155   0.223658 0.412807 0.246542    5419         0.883117   0.244984
+prevalence 0.1468 hybrid engineered_logistic isolation_forest 0

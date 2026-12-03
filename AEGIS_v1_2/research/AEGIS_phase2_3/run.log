@@ -1,0 +1,22 @@
+            model      split     AP    ROC  precision  recall  alert_rate  novel_recall
+   Event logistic validation 0.2289 0.6229     0.2595  0.2705      0.1500           NaN
+   Event logistic       test 0.2275 0.6128     0.2527  0.2739      0.1614           NaN
+   Event logistic      shift 0.2162 0.6161     0.2399  0.2504      0.1519        0.1120
+Behavior logistic validation 0.3573 0.7382     0.3948  0.4115      0.1500           NaN
+Behavior logistic       test 0.3572 0.7490     0.3965  0.4458      0.1675           NaN
+Behavior logistic      shift 0.3342 0.7112     0.3817  0.4079      0.1555        0.0938
+Behavior boosting validation 0.3730 0.6526     0.3925  0.4090      0.1500           NaN
+Behavior boosting       test 0.3488 0.6480     0.3742  0.3920      0.1560           NaN
+Behavior boosting      shift 0.3353 0.6216     0.3605  0.3716      0.1500        0.1042
+ Isolation Forest validation 0.2250 0.6524     0.2595  0.2705      0.1500           NaN
+ Isolation Forest       test 0.2342 0.6426     0.2683  0.2844      0.1579           NaN
+ Isolation Forest      shift 0.2171 0.6393     0.2479  0.2580      0.1514        0.4635
+ LSTM autoencoder validation 0.1933 0.6071     0.2083  0.2171      0.1500           NaN
+ LSTM autoencoder       test 0.2027 0.6022     0.2156  0.2232      0.1542           NaN
+ LSTM autoencoder      shift 0.1961 0.6099     0.2162  0.2253      0.1516        0.3281
+              VAE validation 0.1934 0.6253     0.2151  0.2242      0.1500           NaN
+              VAE       test 0.2041 0.6270     0.2335  0.2627      0.1675           NaN
+              VAE      shift 0.1870 0.6109     0.2002  0.2084      0.1515        0.4635
+        Deep SVDD validation 0.3188 0.6185     0.3123  0.3255      0.1500           NaN
+        Deep SVDD       test 0.3170 0.5980     0.3201  0.3018      0.1404           NaN
+        Deep SVDD      shift 0.2841 0.5840     0.2772  0.2819      0.1480        0.1693
