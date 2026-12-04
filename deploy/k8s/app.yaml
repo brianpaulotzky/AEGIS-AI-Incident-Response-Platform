@@ -1,0 +1,60 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: aegis-state
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aegis
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: {app: aegis}
+  template:
+    metadata:
+      labels: {app: aegis}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: api
+          image: aegis:2.0.0
+          imagePullPolicy: IfNotPresent
+          command: [uvicorn, 'api:app', --host, '0.0.0.0', --port, '8000', --workers, '1']
+          ports: [{containerPort: 8000}]
+          envFrom: [{secretRef: {name: aegis-secrets}}]
+          env:
+            - {name: AEGIS_DB, value: /state/runtime.db}
+            - {name: AEGIS_SECURITY_DB, value: /state/security.db}
+            - {name: OMP_NUM_THREADS, value: '1'}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 250m, memory: 512Mi}
+            limits: {cpu: '2', memory: 2Gi}
+          readinessProbe: {httpGet: {path: /health, port: 8000}, initialDelaySeconds: 5}
+          livenessProbe: {httpGet: {path: /health, port: 8000}, initialDelaySeconds: 20}
+          volumeMounts: [{name: state, mountPath: /state}]
+      volumes: [{name: state, persistentVolumeClaim: {claimName: aegis-state}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: aegis}
+spec:
+  selector: {app: aegis}
+  ports: [{port: 8000, targetPort: 8000}]
+  type: ClusterIP

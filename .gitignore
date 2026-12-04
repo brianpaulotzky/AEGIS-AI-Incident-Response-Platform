@@ -1,0 +1,11 @@
+runtime.db
+__pycache__/
+.pytest_cache/
+.venv/
+
+security.db*
+.env
+deploy/observability/metrics_token
+*.tfstate*
+.terraform/
+backups/

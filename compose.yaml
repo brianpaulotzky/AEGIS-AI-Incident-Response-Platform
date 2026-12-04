@@ -1,0 +1,23 @@
+services:
+  api:
+    build: .
+    command: uvicorn api:app --host 0.0.0.0 --port 8000
+    environment:
+      AEGIS_DB: /state/runtime.db
+      AEGIS_SECURITY_DB: /state/security.db
+      AEGIS_SECRET: ${AEGIS_SECRET:-}
+    volumes:
+      - state:/state
+    ports:
+      - '127.0.0.1:8000:8000'
+  dashboard:
+    build: .
+    command: streamlit run dashboard.py --server.address=0.0.0.0
+    environment:
+      AEGIS_API: http://api:8000
+    ports:
+      - '127.0.0.1:8501:8501'
+    depends_on:
+      - api
+volumes:
+  state:

@@ -34,14 +34,16 @@ def process(e,w):
  last=db.execute('SELECT max(time) FROM live_windows WHERE stream=?',(w.stream,)).fetchone()[0]
  if w.time!=(0 if last is None else last+1):raise ValueError('windows must be contiguous and start at zero')
  history=[x for r in db.execute('SELECT raw FROM live_windows WHERE stream=? ORDER BY time',(w.stream,)) for x in json.loads(r[0])];d=transform(history+raw);d=d[d.time==w.time];p,a,t=score(d);results=[]
+ from .explain import explain,summary
+ explanations=explain(d)
  from engine import now,SLA
  from datetime import datetime,timedelta
  with db:
-  for row,s,z in zip(d.to_dict('records'),p,a):
+  for row,s,z,ex in zip(d.to_dict('records'),p,a,explanations):
    anomaly=bool(z>=t);critical=row['critical'];source='live:'+hashlib.sha256(json.dumps([w.stream,w.time,row['account']]).encode()).hexdigest();i=None
    severity='P0' if critical else 'P1' if s>=.8 else 'P2' if s>=.5 else 'P3' if anomaly else None
    if severity:
     owner=min(['analyst-a','analyst-b','analyst-c'],key=lambda x:db.execute("SELECT count(*) FROM cases WHERE owner=? AND status!='closed'",(x,)).fetchone()[0]);ts=now();due=(datetime.fromisoformat(ts)+timedelta(minutes=SLA[severity])).isoformat();i=db.execute('INSERT INTO cases(source,account,score,severity,status,owner,created,due) VALUES(?,?,?,?,?,?,?,?)',(source,row['account'],float(s),severity,'open',owner,ts,due)).lastrowid;e.log(i,'system','intake',{'severity':severity,'anomaly':anomaly,'critical':critical,'model':'phase2.5'})
-   results.append(dict(account=row['account'],score=float(s),anomaly_score=float(z),anomaly=anomaly,severity=severity,case_id=i))
+   event=dict(account=row['account'],score=float(s),anomaly_score=float(z),anomaly=anomaly,severity=severity,case_id=i,critical=critical);event['explanation']=ex;event['investigation_summary']=summary(ex,event);results.append(event)
   result=dict(stream=w.stream,time=w.time,events=results);db.execute('INSERT INTO live_windows VALUES(?,?,?,?,?)',(w.stream,w.time,digest,payload,json.dumps(result)))
  return result

@@ -3,7 +3,9 @@ from fastapi.testclient import TestClient
 import api
 @pytest.fixture
 def c(tmp_path,monkeypatch):
- monkeypatch.setattr(api,'DB',tmp_path/'test.db');return TestClient(api.app)
+ monkeypatch.setattr(api,'DB',tmp_path/'test.db');monkeypatch.setattr(api,'SECURITY_DB',tmp_path/'security.db');monkeypatch.setenv('AEGIS_SECRET','test-only-secret-'*4)
+ with api.security.connect(api.SECURITY_DB) as db:api.security.create(db,'testadmin','test-password-123','admin')
+ client=TestClient(api.app);token=client.post('/auth/login',json={'username':'testadmin','password':'test-password-123'}).json()['access_token'];client.headers['Authorization']='Bearer '+token;return client
 def test_summary(c):
  assert sum(x['total'] for x in c.get('/summary').json()['severity'])==2783
 @pytest.mark.parametrize('name',sorted(api.TABLES))

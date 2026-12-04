@@ -1,0 +1,48 @@
+{
+  "train": 5225,
+  "validation": 1605,
+  "test": 2631,
+  "prevalence": 0.18776130748764727,
+  "results": [
+    {
+      "model": "account_only",
+      "validation_ap": 0.4068636028484096,
+      "test_ap": 0.35579815166958545,
+      "roc_auc": 0.7155657312172841,
+      "precision": 0.3937007874015748,
+      "recall": 0.30364372469635625,
+      "alert_rate": 0.14481185860889395,
+      "threshold": 0.350604933020279
+    },
+    {
+      "model": "graph_enhanced",
+      "validation_ap": 0.6314317706204249,
+      "test_ap": 0.619311640106338,
+      "roc_auc": 0.8377099835366466,
+      "precision": 0.6759493670886076,
+      "recall": 0.5404858299595142,
+      "alert_rate": 0.15013302926643862,
+      "threshold": 0.5467856966382518
+    },
+    {
+      "model": "graph_only",
+      "validation_ap": 0.4834068538445657,
+      "test_ap": 0.5058492585991082,
+      "roc_auc": 0.7681262657742228,
+      "precision": 0.6214285714285714,
+      "recall": 0.52834008097166,
+      "alert_rate": 0.15963511972633979,
+      "threshold": 0.469612466025877
+    },
+    {
+      "model": "graph_isolation_forest",
+      "validation_ap": 0.5790826884244582,
+      "test_ap": 0.5023949910997816,
+      "roc_auc": 0.7755328802911494,
+      "precision": 0.625,
+      "recall": 0.3441295546558704,
+      "alert_rate": 0.10338274420372481,
+      "threshold": 0.6068637663362155
+    }
+  ]
+}

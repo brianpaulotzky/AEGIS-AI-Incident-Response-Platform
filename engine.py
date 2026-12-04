@@ -25,9 +25,9 @@ class Engine:
  def evidence(self,i,content,actor):
   with self.db:
    digest=hashlib.sha256(content.encode()).hexdigest();self.db.execute('insert into evidence(case_id,content,digest) values(?,?,?)',(i,content,digest));self.log(i,actor,'evidence',digest);return digest
- def action(self,i,description,owner):
+ def action(self,i,description,owner,actor=None):
   with self.db:
-   a=self.db.execute('insert into actions(case_id,description,owner) values(?,?,?)',(i,description,owner)).lastrowid;self.log(i,owner,'corrective_action',a);return a
+   a=self.db.execute('insert into actions(case_id,description,owner) values(?,?,?)',(i,description,owner)).lastrowid;self.log(i,actor or owner,'corrective_action',a);return a
  def complete(self,a,actor):
   with self.db:
    c=self.db.execute('select case_id from actions where id=?',(a,)).fetchone();self.db.execute('update actions set done=1 where id=?',(a,));self.log(c[0],actor,'action_complete',a)

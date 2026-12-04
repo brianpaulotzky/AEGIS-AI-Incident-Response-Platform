@@ -1,9 +1,18 @@
 import os, requests, pandas as pd, streamlit as st
 st.set_page_config(page_title='AEGIS Incident Command',layout='wide')
 BASE=os.getenv('AEGIS_API','http://127.0.0.1:8000')
+if 'token' not in st.session_state:
+ with st.form('login'):
+  username=st.text_input('Username');password=st.text_input('Password',type='password');submit=st.form_submit_button('Sign in')
+ if submit:
+  r=requests.post(BASE+'/auth/login',json={'username':username,'password':password},timeout=15)
+  if r.ok:st.session_state.token=r.json()['access_token'];st.rerun()
+  else:st.error('Sign-in failed')
+ st.stop()
+if st.sidebar.button('Sign out'):del st.session_state.token;st.rerun()
 def call(path,body=None):
  try:
-  r=requests.get(BASE+path,timeout=15) if body is None else requests.post(BASE+path,json=body,timeout=15);r.raise_for_status();return r.json()
+  r=requests.get(BASE+path,timeout=15,headers={"Authorization":"Bearer "+st.session_state.token}) if body is None else requests.post(BASE+path,json=body,timeout=15,headers={"Authorization":"Bearer "+st.session_state.token});r.raise_for_status();return r.json()
  except requests.RequestException as e:st.error(str(e));st.stop()
 st.title('AEGIS | Incident Command Center');st.caption('Local synthetic research demo • no real enforcement')
 page=st.sidebar.radio('Workspace',['Executive','Cases','Intake','ML monitoring','Forecasting','Experiments'])

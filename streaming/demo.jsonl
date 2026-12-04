@@ -1,0 +1,2 @@
+{"stream":"stream-demo","time":0,"events":[{"account":"demo-a","group":"demo","a":1,"b":2,"c":3,"d":4,"critical":true}]}
+{"stream":"stream-demo","time":1,"events":[{"account":"demo-a","group":"demo","a":2,"b":3,"c":4,"d":5}]}
