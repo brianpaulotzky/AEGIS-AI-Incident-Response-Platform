@@ -1,8 +1,0 @@
-research/
-__pycache__/
-.pytest_cache/
-runtime.db
-.env
-security.db*
-backups/
-deploy/observability/metrics_token
