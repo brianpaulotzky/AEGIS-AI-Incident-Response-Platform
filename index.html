@@ -3,10 +3,26 @@
 <style>
 :root{color-scheme:dark;--bg:#0c131e;--panel:#142031;--line:#2a3a51;--ink:#edf4ff;--muted:#abbcd0;--blue:#8ac6ff;--green:#a8efcf}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#172d47 0,transparent 50%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main,footer{max-width:1070px;margin:auto;padding:0 clamp(18px,4vw,38px)}header{padding-top:3rem;padding-bottom:1.7rem}.eyebrow{font:700 .76rem/1.4 system-ui;letter-spacing:.15em;text-transform:uppercase;color:var(--green)}h1{font-size:clamp(2.2rem,6vw,4.4rem);line-height:1.03;letter-spacing:-.045em;margin:.45em 0 .25em}h2,h3,p{margin-top:0}h2{font-size:1.22rem}p,li,small{color:var(--muted)}header p{max-width:62ch}.tag{display:inline-block;border:1px solid var(--line);padding:.28rem .65rem;border-radius:999px;font-size:.8rem;font-weight:700;margin:.12rem .3rem .12rem 0;color:var(--blue)}.layout{display:grid;grid-template-columns:minmax(250px,.95fr) minmax(0,1.4fr);gap:1rem;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.1rem}.filters{display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:.75rem}button{font:inherit;color:var(--ink);background:#1c2c43;border:1px solid #3a506c;border-radius:8px;padding:.35rem .6rem;min-height:42px;cursor:pointer}button[aria-pressed=true]{border-color:var(--blue);background:#243f5c}.case{display:block;width:100%;text-align:left;margin:.4rem 0;padding:.65rem .7rem}.case small{display:block}.p0{color:#ffaeae}.p1{color:#ffd19a}.p2{color:#a9dcff}.notice{margin-top:1rem;border-left:3px solid #54799d;padding:.15rem 0 .15rem .75rem}ol{padding-left:1.4rem}li{margin:.35rem 0}footer{padding-top:1.4rem;padding-bottom:2rem}a{color:var(--blue);text-underline-offset:.22em}a:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offset:3px}@media(max-width:720px){.layout{grid-template-columns:1fr}header{padding-top:1.8rem}}
-</style></head><body><main><header><div class="eyebrow">AEGIS v2.0 · Portfolio demo</div><h1>Incident Command</h1><p>Explore how an analyst moves from a signal to a triage decision. Filter the queue, open a case, and review the evidence and proposed next step.</p><span class="tag">Synthetic cases only</span><span class="tag">No login or backend</span></header>
+
+.action-panel{margin-top:1.15rem;padding-top:1rem;border-top:1px solid var(--line)}.action-panel h3{margin-bottom:.3rem}.action-panel label{display:block;font-weight:700;margin:.6rem 0 .25rem}.action-panel select,.action-panel textarea{display:block;width:100%;max-width:100%;color:var(--ink);background:#0f1928;border:1px solid #526b88;border-radius:8px;padding:.65rem;font:inherit}.action-panel textarea{resize:vertical;min-height:70px}.action-controls{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.65rem}.primary{background:#234b71;border-color:#6ba4d5;font-weight:700}.action-status{min-height:1.5em;margin:.7rem 0;color:var(--green)}.action-log{border-top:1px solid var(--line);padding-top:.55rem}.action-log ol{margin-bottom:.3rem;overflow-wrap:anywhere}.action-log time{display:block;font-size:.82rem}.metrics-panel{margin-top:1rem}.metrics-panel h2{margin-bottom:.35rem}.metrics-panel details{border:1px solid var(--line);border-radius:10px;background:#111b2a}.metrics-panel details details{margin:.6rem .85rem;background:var(--panel)}.metrics-panel summary{padding:.7rem .8rem;font-weight:700;cursor:pointer}.metrics-panel details[open]>summary{border-bottom:1px solid var(--line)}.metrics-panel details p{margin:.65rem .8rem}.metrics-panel dl{margin:.3rem .85rem .7rem}.metrics-panel dl div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.65rem;border-bottom:1px solid var(--line);padding:.42rem 0}.metrics-panel dl div:last-child{border:0}.metrics-panel dd{margin:0;text-align:right;font-weight:700;font-variant-numeric:tabular-nums;color:var(--blue)}.metrics-source{font-size:.86rem}.metrics-note{margin:.65rem 0 0}summary:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+</style></head><body><main><header><div class="eyebrow">AEGIS v2.0 · Portfolio demo</div><h1>Incident Command</h1><p>Explore how an analyst moves from a signal to a triage decision. Filter the queue, open a case, and review the evidence, inspect the metric values, and simulate a response.</p><span class="tag">Synthetic cases only</span><span class="tag">No login or backend</span></header>
 <div class="layout"><section class="panel" aria-labelledby="queue-title"><h2 id="queue-title">Case queue</h2><div class="filters" aria-label="Filter by priority"><button type="button" aria-pressed="true" data-filter="All">All</button><button type="button" aria-pressed="false" data-filter="P0">P0</button><button type="button" aria-pressed="false" data-filter="P1">P1</button><button type="button" aria-pressed="false" data-filter="P2">P2</button></div><div id="queue"></div></section>
-<section class="panel" id="case-detail" aria-label="Selected case" aria-live="polite"></section></div>
-<p class="notice">This demo uses prewritten cases and runs entirely in your browser. It does not score telemetry, persist cases, or take enforcement action.</p><noscript><p>Enable JavaScript to explore the case queue.</p></noscript></main>
+<section class="panel" id="case-detail" aria-label="Selected case"></section></div>
+
+<section class="panel metrics-panel" aria-labelledby="metrics-title">
+<h2 id="metrics-title">Responder metrics</h2>
+<p id="metric-case-label"></p>
+<details id="metrics"><summary>Show metric values</summary>
+<details open><summary>Case signals and observed values</summary>
+<p>Exact inputs for this synthetic case. No live account data or model scoring.</p><dl id="case-metrics"></dl></details>
+<details><summary>Detection evidence and triage</summary><dl id="triage-metrics"></dl>
+<p>Priority and thresholds guide review. They do not establish a policy violation.</p></details>
+<details><summary>Published AEGIS benchmarks</summary>
+<details><summary>Model evaluation</summary><dl id="model-metrics"></dl>
+<p class="metrics-source">Average precision (AP) summarizes precision and recall. These are separate synthetic evaluations, not live scores or a single trend. <a href="https://github.com/brianpaulotzky/AEGIS-AI-Incident-Response-Platform/blob/b52d890831e0b497ed1aa7ed2a646596e703e0de/docs/architecture_v2.md">Architecture and benchmark source</a>.</p></details>
+<details><summary>API read benchmark</summary><dl id="load-metrics"></dl>
+<p class="metrics-source">Local, in-process authenticated reads. Latencies and throughput rounded to two decimals; not network, model inference, or production performance. <a href="https://github.com/brianpaulotzky/AEGIS-AI-Incident-Response-Platform/blob/b52d890831e0b497ed1aa7ed2a646596e703e0de/docs/load_results.json">Raw benchmark results</a>.</p></details>
+</details></details></section><p class="notice">No real enforcement, messages, or account changes occur. This static demo does not run live scoring.</p><noscript><p>Enable JavaScript to explore the case queue.</p></noscript></main>
 <footer><a href="https://github.com/brianpaulotzky/AEGIS-AI-Incident-Response-Platform">Source code and local setup</a> · <a href="https://github.com/brianpaulotzky/AEGIS-AI-Incident-Response-Platform/blob/main/docs/architecture_v2.md">Architecture case study</a></footer>
 <script>
 const cases=[
@@ -16,12 +32,92 @@ const cases=[
 ];
 const queue=document.querySelector('#queue'), detail=document.querySelector('#case-detail');
 let filter='All',selected=cases[0].id;
+
+const metricsByCase={
+ 'AEG-101':{signals:[['Policy alerts','1'],['Flagged outputs','1'],['Confirmed recipients','0'],['Verified disclosures','0']],triage:[['Priority','P0'],['Incident-lead target','15 min'],['Evidence state','Unconfirmed']]},
+ 'AEG-207':{signals:[['First observation window','360 requests / 5 min'],['Second observation window','480 requests / 5 min'],['Account baseline','120 requests / 5 min'],['Peer baseline','150 requests / 5 min'],['Second window vs account baseline','4.00×']],triage:[['Supervised risk score','0.86'],['Demo P1 score threshold','0.80'],['Priority','P1'],['Triage target','60 min']]},
+ 'AEG-314':{signals:[['Signals compared','2'],['Disagreements in sample','3 / 12 windows'],['Disagreement rate','25%'],['Human-reviewed labels','0']],triage:[['Supervised risk score','0.54'],['Demo P2 score threshold','0.50'],['Independent anomaly flag','Yes'],['Priority','P2'],['Triage target','4 hr']]}
+};
+const modelBench=[['v1.8 matched graph baseline AP','0.3558'],['v1.8 matched graph challenger AP','0.6193'],['v1.9 matched stack baseline AP','0.6308'],['v1.9 validation-selected stack AP','0.6448'],['v1.9 shifted cohort AP','0.2833'],['Live classifier engineered features','47']];
+const loadResults=[
+  {
+    "concurrency": 1,
+    "requests": 120,
+    "success": 120,
+    "rps": 363.6472884824685,
+    "p50_ms": 2.5924735000160126,
+    "p95_ms": 3.5742599999764475
+  },
+  {
+    "concurrency": 4,
+    "requests": 120,
+    "success": 120,
+    "rps": 403.27378058348944,
+    "p50_ms": 9.740773499999023,
+    "p95_ms": 10.902118749987721
+  },
+  {
+    "concurrency": 8,
+    "requests": 120,
+    "success": 120,
+    "rps": 384.5215145330935,
+    "p50_ms": 20.284426500012387,
+    "p95_ms": 25.066071849965965
+  }
+]
+;
+const actions={
+ 'Temporary restriction':'Simulate a temporary account restriction pending human review.',
+ 'Step-up verification':'Simulate requiring an additional identity check.',
+ 'Send warning':'Record a simulated policy warning. No message is sent.',
+ 'Lift restriction':'Clear the simulated restriction on this case.',
+ 'No enforcement':'Record the decision to take no action. This does not change a prior restriction.'
+};
+const state=new Map(cases.map(c=>[c.id,{restricted:false,log:[]}]));
+function metricRows(selector,rows){const target=document.querySelector(selector);target.replaceChildren();for(const [k,v] of rows){const row=el('div','',target);el('dt',k,row);el('dd',v,row)}}
+function renderMetrics(c){const outer=document.querySelector('#metrics');if(outer.dataset.currentCase!==c.id){outer.open=false;outer.dataset.currentCase=c.id;}document.querySelector('#metric-case-label').textContent=c.id+' · '+c.title;const m=metricsByCase[c.id];metricRows('#case-metrics',m.signals);metricRows('#triage-metrics',m.triage)}
+function renderActions(c){
+ const current=state.get(c.id);
+ const box=el('section','',detail,'action-panel');
+ el('h3','Simulated enforcement',box);
+ el('p','Practice recording a decision. Actions stay in this tab and reset on refresh.',box);
+ const form=el('form','',box);form.id='action-form';
+ const actionLabel=el('label','Action',form);actionLabel.htmlFor='enforcement-action';
+ const choose=el('select','',form);choose.id='enforcement-action';choose.required=true;
+ const prompt=el('option','Choose an action',choose);prompt.value='';prompt.disabled=true;prompt.selected=true;
+ for(const name of Object.keys(actions)){const opt=el('option',name,choose);opt.value=name;opt.disabled=(name==='Lift restriction'&&!current.restricted)||(name==='Temporary restriction'&&current.restricted)}
+ const explain=el('small','Select the decision you want to simulate.',form);explain.id='action-hint';choose.setAttribute('aria-describedby',explain.id);
+ const reasonLabel=el('label','Rationale (required)',form);reasonLabel.htmlFor='enforcement-reason';
+ const reason=el('textarea','',form);reason.id='enforcement-reason';reason.required=true;reason.maxLength=240;reason.rows=2;reason.placeholder='Explain the decision using the demo evidence';
+ const controls=el('div','',form,'action-controls');
+ const submit=el('button','Log simulated action',controls,'primary');submit.type='submit';
+ const status=el('p','',box,'action-status');status.setAttribute('role','status');
+ const log=el('div','',box,'action-log');
+ function drawLog(){log.replaceChildren();el('h3','Simulated action log',log);el('p',current.restricted?'Simulated restriction active':'No simulated restriction active',log,'restriction-state');
+ if(!current.log.length){el('p','No decisions recorded for this case.',log);return}
+ const list=el('ol','',log);for(const entry of current.log.slice().reverse()){const li=el('li','',list);el('strong',entry.name,li);el('div',entry.note,li);const time=el('time',new Date(entry.at).toLocaleString(),li);time.dateTime=entry.at;}}
+ function availability(){for(const o of choose.options){if(o.value==='Temporary restriction')o.disabled=current.restricted;if(o.value==='Lift restriction')o.disabled=!current.restricted}}
+ choose.addEventListener('change',()=>{explain.textContent=actions[choose.value]||'Select the decision you want to simulate.';status.textContent=''});
+ reason.addEventListener('input',()=>reason.setCustomValidity(''));
+ form.addEventListener('submit',event=>{event.preventDefault();const note=reason.value.trim(),name=choose.value;if(!note){reason.setCustomValidity('Enter a brief rationale.');reason.reportValidity();return}
+ if(!Object.hasOwn(actions,name)||(name==='Temporary restriction'&&current.restricted)||(name==='Lift restriction'&&!current.restricted))return;
+ if(name==='Temporary restriction')current.restricted=true;if(name==='Lift restriction')current.restricted=false;
+ current.log.push({name,note,at:new Date().toISOString()});form.reset();availability();explain.textContent='Select the decision you want to simulate.';drawLog();status.textContent='Simulated action logged for '+c.id+'.';});
+ drawLog();
+}
+metricRows('#model-metrics',modelBench);
+metricRows('#load-metrics',loadResults.flatMap(r=>[
+ ['Concurrency '+r.concurrency+' · success',r.success+' / '+r.requests],
+ ['Concurrency '+r.concurrency+' · reads per second',r.rps.toFixed(2)],
+ ['Concurrency '+r.concurrency+' · median / p95',r.p50_ms.toFixed(2)+' / '+r.p95_ms.toFixed(2)+' ms']
+]));
+
 function el(tag,value,parent,cls){const n=document.createElement(tag);n.textContent=value;if(cls)n.className=cls;parent.append(n);return n}
 function render(){const view=cases.filter(c=>filter==='All'||c.priority===filter);if(!view.some(c=>c.id===selected))selected=view[0].id;
 queue.replaceChildren();detail.replaceChildren();
 for(const c of view){const b=el('button','',queue,'case');b.type='button';b.dataset.case=c.id;b.setAttribute('aria-pressed',String(c.id===selected));el('strong',c.priority+' · '+c.title,b,c.priority.toLowerCase());el('small',c.id+' / '+c.status,b);
 b.addEventListener('click',()=>{selected=c.id;render();queue.querySelector('[data-case="'+c.id+'"]').focus()})}
-const c=view.find(x=>x.id===selected);el('div',c.id+' · '+c.priority,detail,'eyebrow');el('h2',c.title,detail);el('p',c.status,detail);el('h3','What triggered review',detail);el('p',c.signal,detail);el('h3','Evidence to check',detail);const list=el('ol','',detail);c.evidence.forEach(x=>el('li',x,list));el('h3','Suggested next step',detail);el('p',c.next,detail);}
+const c=view.find(x=>x.id===selected);el('div',c.id+' · '+c.priority,detail,'eyebrow');el('h2',c.title,detail);el('p',c.status,detail);el('h3','What triggered review',detail);el('p',c.signal,detail);el('h3','Evidence to check',detail);const list=el('ol','',detail);c.evidence.forEach(x=>el('li',x,list));el('h3','Suggested next step',detail);el('p',c.next,detail);renderActions(c);renderMetrics(c);}
 for(const b of document.querySelectorAll('[data-filter]'))b.addEventListener('click',()=>{filter=b.dataset.filter;for(const k of document.querySelectorAll('[data-filter]'))k.setAttribute('aria-pressed',String(k===b));render()});
 render();
 </script></body></html>
