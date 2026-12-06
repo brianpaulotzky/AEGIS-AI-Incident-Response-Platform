@@ -2,6 +2,8 @@
 
 **Deployment preview, not production-ready.** Synthetic portfolio project spanning ML, investigations, MLOps, graph intelligence and human-reviewed AI. 49 local application tests passed. See [architecture and portfolio case study](docs/architecture_v2.md), [local benchmark](docs/load_results.json), and [Kubernetes guide](deploy/k8s/README.md).
 
+https://brianpaulotzky.github.io/AEGIS-AI-Incident-Response-Platform/
+
 ## Quick start (Python 3.12 recommended)
 ```bash
 python3 -m venv .venv
