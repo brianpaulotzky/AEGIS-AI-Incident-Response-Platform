@@ -1,17 +1,36 @@
 name: validation
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements.txt -r requirements-streaming.txt
       - run: OMP_NUM_THREADS=1 pytest -q
-      - run: docker compose config
-      - run: docker build -t aegis:2.0.0 .
-      - run: pip install pip-audit && pip-audit -r requirements.txt
+      - run: pip install pip-audit && pip-audit -r requirements.txt -r requirements-streaming.txt
+      - run: |
+          echo "AEGIS_SECRET=$(python -c 'import secrets; print(secrets.token_hex(32))')" >> "$GITHUB_ENV"
+          echo "CI_ADMIN_PASSWORD=$(python -c 'import secrets; print(secrets.token_hex(24))')" >> "$GITHUB_ENV"
+      - run: docker compose config --quiet
+      - run: docker compose build api
+      - run: |
+          docker compose run --rm -T -e CI_ADMIN_PASSWORD api python -c "import os,security; db=security.connect(os.environ['AEGIS_SECURITY_DB']); security.create(db,'ci-admin',os.environ['CI_ADMIN_PASSWORD'],'admin'); db.commit()"
+          docker compose up -d api
+          curl --fail --retry 30 --retry-all-errors --retry-delay 2 http://127.0.0.1:8000/health
+          docker compose restart api
+          curl --fail --retry 30 --retry-all-errors --retry-delay 2 http://127.0.0.1:8000/health
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: python tests/release_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-evidence
+          path: release-browser-*.png
+      - if: always()
+        run: docker compose logs --no-color && docker compose down -v
